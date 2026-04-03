@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you forgive me?</title>
+    <style>
+        /* CSS: This handles the styling, colors, and layout */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffcce6; /* Soft pink background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevents scrollbars from appearing when the button moves */
+        }
+
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emoji {
+            font-size: 100px;
+            margin-bottom: 20px;
+            /* A gentle floating animation for the emoji */
+            animation: float 2s ease-in-out infinite; 
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #d81b60; /* Dark pink text */
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s; /* Quick snap effect when clicked */
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #yes-btn {
+            background-color: #f48fb1;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #no-btn {
+            background-color: #f48fb1;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="emoji" class="emoji">🥺</div>
+        <h1 id="question">Will you forgive me?</h1>
+        
+        <div class="buttons" id="btn-container">
+            <button id="yes-btn" onclick="sayYes()">Yes</button>
+            <button id="no-btn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Function that runs when the mouse hovers over the "No" button
+        function moveNo() {
+            const noBtn = document.getElementById('no-btn');
+            
+            // Switch to fixed positioning so it can fly out of the container
+            noBtn.style.position = 'fixed';
+            
+            // Calculate random coordinates within the visible window
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply the new random coordinates
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Function that runs when the "Yes" button is clicked
+        function sayYes() {
+            // Change the text and the emoji
+            document.getElementById('question').innerText = 'I knew you would forgive me! 💗';
+            document.getElementById('emoji').innerText = '🥰';
+            
+            // Hide the buttons container
+            document.getElementById('btn-container').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
